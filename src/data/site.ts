@@ -8,7 +8,7 @@ export const site = {
   email: "avilhanculha@gmail.com",
   emailHref: "mailto:avilhanculha@gmail.com",
   address:
-    "Mahmutbey Mah., Taşocağı Yolu Cad., Polat Tower, Daire:59, Bağcılar/İstanbul",
+    "Mahmutbey Mah. Taşocağı Yolu Cad. Polat Tower, Daire:59, Bağcılar/İstanbul",
 } as const;
 
 export const navigation = [
