@@ -5,7 +5,7 @@ import portrait from "../assets/ilhan-culha-portre.png";
 import { site } from "../data/site";
 
 const description =
-  `Av. İlhan Culha hakkında mesleki bilgiler, Ankara Üniversitesi Siyasal Bilgiler Fakültesi eğitimi ve ${site.barAssociation} kaydı.`;
+  `Av. İlhan Culha hakkında eğitim ve mesleki bilgiler ile ${site.barAssociation} kaydı.`;
 ---
 
 <BaseLayout title="Hakkımızda" description={description} path="/hakkimizda">
@@ -27,8 +27,8 @@ const description =
           <Image
             src={portrait}
             alt="Av. İlhan Culha portresi"
-            width={720}
-            height={1081}
+            width={900}
+            height={1075}
             format="webp"
             quality={84}
             class="h-auto w-full grayscale"
@@ -50,20 +50,22 @@ const description =
         <div class="mt-9 space-y-6 text-base leading-8 text-ink-muted sm:text-lg sm:leading-9">
           <p>
             İlhan Culha, “Mülkiye” olarak bilinen Ankara Üniversitesi Siyasal Bilgiler Fakültesi’nden 2006 yılında mezun olmuştur.
+            İstanbul’da uzun yıllar vergi hakimi olarak görev yapmıştır.
           </p>
           <p>
-            Avukatlık faaliyeti öncesinde vergi hâkimi olarak görev yapmıştır.
-          </p>
-          <p>
-            Günümüzde {site.barAssociation}’na kayıtlı olarak avukatlık faaliyetine devam etmektedir.
+            Sonrasında Hukuk Fakültesi’ni de bitirmiş ve günümüzde {site.barAssociation}’na kayıtlı olarak avukatlık faaliyetine devam etmektedir.
           </p>
         </div>
 
         <dl class="mt-12 grid gap-px bg-ink/15 sm:grid-cols-2">
           <div class="bg-ivory p-6 sm:p-7">
             <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Eğitim</dt>
-            <dd class="mt-3 font-display text-2xl leading-tight">Ankara Üniversitesi Siyasal Bilgiler Fakültesi</dd>
-            <dd class="mt-2 text-sm text-ink-muted">2006</dd>
+            <dd class="mt-3">
+              <ul class="space-y-3 font-display text-2xl leading-tight">
+                <li>Ankara Üniversitesi Siyasal Bilgiler Fakültesi</li>
+                <li>Hukuk Fakültesi</li>
+              </ul>
+            </dd>
           </div>
           <div class="bg-ivory p-6 sm:p-7">
             <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Mesleki Kayıt</dt>
