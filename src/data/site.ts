@@ -19,33 +19,23 @@ export const navigation = [
 
 export const practiceAreas = [
   {
-    title: "Vergi Hukuku",
+    title: "Vergi Davaları",
     description:
-      "Vergi uyuşmazlıklarının idari ve yargısal süreçlerinin değerlendirilmesi ve takibi.",
+      "Vergi tarhiyatları, vergi cezaları ve diğer vergisel işlemlerden doğan uyuşmazlıkların idari ve yargısal süreçlerinin takibi.",
   },
   {
-    title: "İdare Hukuku",
+    title: "Vergi Kaçakçılığı Kaynaklı Ceza Davaları",
     description:
-      "İdari işlem ve eylemlerden doğan uyuşmazlıklara ilişkin hukuki çalışma.",
+      "Vergi Usul Kanunu kapsamındaki kaçakçılık suçlamalarından doğan ceza soruşturması ve kovuşturması süreçlerinin hukuki değerlendirilmesi ve takibi.",
   },
   {
-    title: "Ticaret ve Şirketler Hukuku",
+    title: "Gümrük Davaları",
     description:
-      "Ticari ilişkiler, şirket süreçleri ve bunlara bağlı uyuşmazlıkların değerlendirilmesi.",
+      "Gümrük vergileri, para cezaları ve diğer gümrük işlemlerinden doğan uyuşmazlıkların idari ve yargısal süreçlerinin takibi.",
   },
   {
-    title: "İş ve Sosyal Güvenlik Hukuku",
+    title: "İdari Davalar",
     description:
-      "İş ilişkileri ve sosyal güvenlik uygulamalarından doğan uyuşmazlıkların incelenmesi.",
-  },
-  {
-    title: "Sözleşmeler Hukuku",
-    description:
-      "Sözleşmelerin hazırlanması, incelenmesi ve uygulanmasından doğan uyuşmazlıklar.",
-  },
-  {
-    title: "İcra ve İflas Hukuku",
-    description:
-      "Alacakların takibi ve icra süreçlerine ilişkin hukuki işlemlerin yürütülmesi.",
+      "İdari işlem ve eylemlerden doğan iptal ve tam yargı davalarına ilişkin hukuki süreçlerin değerlendirilmesi ve yürütülmesi.",
   },
 ] as const;
