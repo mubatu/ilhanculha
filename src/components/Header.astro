@@ -56,7 +56,7 @@ const isActive = (href: string) =>
       }
     </nav>
 
-    <details class="group relative md:hidden">
+    <details class="group relative md:hidden" data-mobile-menu>
       <summary
         class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-gold/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold [&::-webkit-details-marker]:hidden"
         aria-label="Menüyü aç"
@@ -89,3 +89,30 @@ const isActive = (href: string) =>
     </details>
   </div>
 </header>
+
+<script>
+  const mobileMenus =
+    document.querySelectorAll<HTMLDetailsElement>("[data-mobile-menu]");
+
+  const closeMenusOutside = (event: Event) => {
+    const target = event.target;
+
+    if (!(target instanceof Node)) return;
+
+    mobileMenus.forEach((menu) => {
+      if (menu.open && !menu.contains(target)) {
+        menu.open = false;
+      }
+    });
+  };
+
+  document.addEventListener("pointerdown", closeMenusOutside);
+  document.addEventListener("focusin", closeMenusOutside);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+
+    mobileMenus.forEach((menu) => {
+      menu.open = false;
+    });
+  });
+</script>
