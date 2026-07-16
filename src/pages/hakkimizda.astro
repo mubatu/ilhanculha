@@ -5,7 +5,7 @@ import portrait from "../assets/ilhan-culha-portre.png";
 import { site } from "../data/site";
 
 const description =
-  "Av. İlhan Culha hakkında mesleki bilgiler, Ankara Üniversitesi Siyasal Bilgiler Fakültesi eğitimi ve İstanbul Barosu kaydı.";
+  `Av. İlhan Culha hakkında mesleki bilgiler, Ankara Üniversitesi Siyasal Bilgiler Fakültesi eğitimi ve ${site.barAssociation} kaydı.`;
 ---
 
 <BaseLayout title="Hakkımızda" description={description} path="/hakkimizda">
@@ -55,7 +55,7 @@ const description =
             Avukatlık faaliyeti öncesinde vergi hâkimi olarak görev yapmıştır.
           </p>
           <p>
-            Günümüzde İstanbul Barosu’na kayıtlı olarak avukatlık faaliyetine devam etmektedir.
+            Günümüzde {site.barAssociation}’na kayıtlı olarak avukatlık faaliyetine devam etmektedir.
           </p>
         </div>
 

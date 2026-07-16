@@ -1,7 +1,7 @@
 export const site = {
   brandName: "Mülkiye Hukuk",
   legalName: "Av. İlhan Culha",
-  barAssociation: "İstanbul Barosu",
+  barAssociation: "İstanbul 1 Nolu Barosu",
   canonicalUrl: "https://ilhanculha.av.tr",
   phoneDisplay: "+90 506 392 96 90",
   phoneHref: "tel:+905063929690",
