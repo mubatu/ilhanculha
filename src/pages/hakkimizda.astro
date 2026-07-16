@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import portrait from "../assets/ilhan-culha-portre.png";
+import { site } from "../data/site";
+
+const description =
+  "Av. İlhan Culha hakkında mesleki bilgiler, Ankara Üniversitesi Siyasal Bilgiler Fakültesi eğitimi ve İstanbul Barosu kaydı.";
+---
+
+<BaseLayout title="Hakkımızda" description={description} path="/hakkimizda">
+  <section class="page-hero bg-ink text-white">
+    <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+      <p class="section-label text-gold-light">Mülkiye Hukuk</p>
+      <h1 class="mt-6 font-display text-6xl font-medium leading-none sm:text-7xl">Hakkımızda</h1>
+      <p class="mt-7 max-w-2xl text-base leading-8 text-white/60">
+        Av. İlhan Culha’nın eğitim ve mesleki bilgileri.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-ivory py-20 sm:py-28">
+    <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-start lg:px-12">
+      <figure class="relative mx-auto w-full max-w-xl">
+        <div class="absolute -left-4 -top-4 h-24 w-24 border-l border-t border-gold sm:-left-6 sm:-top-6"></div>
+        <div class="overflow-hidden bg-stone">
+          <Image
+            src={portrait}
+            alt="Av. İlhan Culha portresi"
+            width={720}
+            height={1081}
+            format="webp"
+            quality={84}
+            class="h-auto w-full grayscale"
+          />
+        </div>
+        <figcaption class="border-x border-b border-ink/15 bg-ivory px-6 py-5">
+          <span class="block font-display text-2xl">{site.legalName}</span>
+          <span class="mt-1 block text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
+            {site.barAssociation}
+          </span>
+        </figcaption>
+      </figure>
+
+      <div class="lg:pt-6">
+        <p class="section-label">Av. İlhan Culha</p>
+        <h2 class="mt-5 font-display text-4xl font-medium leading-tight sm:text-5xl">
+          Eğitim ve mesleki faaliyet
+        </h2>
+        <div class="mt-9 space-y-6 text-base leading-8 text-ink-muted sm:text-lg sm:leading-9">
+          <p>
+            İlhan Culha, “Mülkiye” olarak bilinen Ankara Üniversitesi Siyasal Bilgiler Fakültesi’nden 2006 yılında mezun olmuştur.
+          </p>
+          <p>
+            Avukatlık faaliyeti öncesinde vergi hâkimi olarak görev yapmıştır.
+          </p>
+          <p>
+            Günümüzde İstanbul Barosu’na kayıtlı olarak avukatlık faaliyetine devam etmektedir.
+          </p>
+        </div>
+
+        <dl class="mt-12 grid gap-px bg-ink/15 sm:grid-cols-2">
+          <div class="bg-ivory p-6 sm:p-7">
+            <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Eğitim</dt>
+            <dd class="mt-3 font-display text-2xl leading-tight">Ankara Üniversitesi Siyasal Bilgiler Fakültesi</dd>
+            <dd class="mt-2 text-sm text-ink-muted">2006</dd>
+          </div>
+          <div class="bg-ivory p-6 sm:p-7">
+            <dt class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Mesleki Kayıt</dt>
+            <dd class="mt-3 font-display text-2xl leading-tight">{site.barAssociation}</dd>
+            <dd class="mt-2 text-sm text-ink-muted">Avukat</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-stone py-16 sm:py-20">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+      <div>
+        <p class="section-label">İletişim</p>
+        <h2 class="mt-4 font-display text-3xl font-medium sm:text-4xl">Ofis iletişim bilgileri</h2>
+      </div>
+      <a
+        href="/iletisim"
+        class="inline-flex min-h-12 items-center justify-center self-start bg-ink px-7 text-sm font-semibold text-white transition-colors hover:bg-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+      >
+        İletişim Sayfası
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", Arial, sans-serif;
+
+  --color-ink: #0b0b0c;
+  --color-charcoal: #151517;
+  --color-ivory: #f7f3ea;
+  --color-stone: #eee8dc;
+  --color-gold-light: #e2bd62;
+  --color-gold: #c69a35;
+  --color-gold-dark: #996b16;
+  --color-ink-muted: #585552;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: #c69a35;
+    color: #0b0b0c;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  address {
+    font-style: normal;
+  }
+}
+
+@layer components {
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #996b16;
+  }
+
+  .hero-surface {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      radial-gradient(circle at 82% 45%, rgba(198, 154, 53, 0.12), transparent 32%);
+    background-size:
+      72px 72px,
+      72px 72px,
+      auto;
+  }
+
+  .page-hero {
+    background-image:
+      linear-gradient(110deg, transparent 55%, rgba(198, 154, 53, 0.08)),
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size:
+      auto,
+      100% 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

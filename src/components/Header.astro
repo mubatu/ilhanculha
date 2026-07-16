@@ -1,0 +1,91 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/mulkiye-hukuk-logo.png";
+import { navigation, site } from "../data/site";
+
+const currentPath =
+  Astro.url.pathname
+    .replace(/\/index\.html$/, "/")
+    .replace(/\.html$/, "")
+    .replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath === href;
+---
+
+<header class="relative z-50 border-b border-white/10 bg-ink text-white">
+  <div class="mx-auto flex min-h-24 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+    <a
+      href="/"
+      class="group flex items-center gap-3 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+      aria-label={`${site.brandName} ana sayfa`}
+    >
+      <Image
+        src={logo}
+        alt=""
+        width={60}
+        height={60}
+        format="webp"
+        quality={82}
+        loading="eager"
+        class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+      <span class="flex flex-col">
+        <span class="font-display text-2xl leading-none tracking-wide text-white sm:text-[1.75rem]">
+          {site.brandName}
+        </span>
+        <span class="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.23em] text-gold-light">
+          {site.legalName}
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-9 md:flex" aria-label="Ana menü">
+      {
+        navigation.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class:list={[
+              "relative py-2 text-sm font-semibold tracking-wide text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+              isActive(item.href) && "text-white after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:bg-gold",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <details class="group relative md:hidden">
+      <summary
+        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-gold/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold [&::-webkit-details-marker]:hidden"
+        aria-label="Menüyü aç"
+      >
+        <span class="relative block h-4 w-5" aria-hidden="true">
+          <span class="absolute left-0 top-0 h-px w-5 bg-current transition-transform group-open:translate-y-[7px] group-open:rotate-45"></span>
+          <span class="absolute left-0 top-[7px] h-px w-5 bg-current transition-opacity group-open:opacity-0"></span>
+          <span class="absolute bottom-0 left-0 h-px w-5 bg-current transition-transform group-open:-translate-y-[8px] group-open:-rotate-45"></span>
+        </span>
+      </summary>
+      <nav
+        class="absolute right-0 top-14 w-64 border border-white/10 bg-charcoal p-3 shadow-2xl shadow-black/40"
+        aria-label="Mobil menü"
+      >
+        {
+          navigation.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class:list={[
+                "block border-b border-white/10 px-4 py-4 text-sm font-semibold text-white/75 transition-colors last:border-b-0 hover:bg-white/5 hover:text-white",
+                isActive(item.href) && "text-gold-light",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Sayfa Bulunamadı"
+  description="Aradığınız sayfa bulunamadı."
+  path="/404"
+  noindex
+>
+  <section class="hero-surface flex min-h-[65svh] items-center bg-ink py-24 text-white">
+    <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+      <p class="section-label text-gold-light">404</p>
+      <h1 class="mt-6 font-display text-6xl font-medium leading-none sm:text-7xl">Sayfa bulunamadı.</h1>
+      <p class="mt-7 max-w-xl text-base leading-8 text-white/60">
+        Aradığınız adres kaldırılmış, değiştirilmiş veya hiç var olmamış olabilir.
+      </p>
+      <a
+        href="/"
+        class="mt-10 inline-flex min-h-12 items-center justify-center bg-gold px-7 text-sm font-semibold text-ink transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        Ana Sayfaya Dön
+      </a>
+    </div>
+  </section>
+</BaseLayout>

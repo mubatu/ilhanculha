@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+const description =
+  "Av. İlhan Culha iletişim bilgileri: telefon, e-posta ve İstanbul Bağcılar'daki ofis adresi.";
+---
+
+<BaseLayout title="İletişim" description={description} path="/iletisim">
+  <section class="page-hero bg-ink text-white">
+    <div class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+      <p class="section-label text-gold-light">Mülkiye Hukuk</p>
+      <h1 class="mt-6 font-display text-6xl font-medium leading-none sm:text-7xl">İletişim</h1>
+      <p class="mt-7 max-w-2xl text-base leading-8 text-white/60">
+        Telefon, e-posta ve ofis adresi bilgileri.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-ivory py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div class="grid border border-ink/15 lg:grid-cols-3">
+        <article class="group border-b border-ink/15 p-7 sm:p-9 lg:border-b-0 lg:border-r">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">Telefon</p>
+          <a
+            href={site.phoneHref}
+            class="mt-7 block font-display text-3xl leading-tight transition-colors group-hover:text-gold-dark"
+          >
+            {site.phoneDisplay}
+          </a>
+          <p class="mt-4 text-sm leading-7 text-ink-muted">Telefon numarasını aramak için dokunun.</p>
+        </article>
+
+        <article class="group border-b border-ink/15 p-7 sm:p-9 lg:border-b-0 lg:border-r">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">E-posta</p>
+          <a
+            href={site.emailHref}
+            class="mt-7 block break-all font-display text-2xl leading-tight transition-colors group-hover:text-gold-dark sm:text-3xl"
+          >
+            {site.email}
+          </a>
+          <p class="mt-4 text-sm leading-7 text-ink-muted">E-posta uygulamanızı açmak için dokunun.</p>
+        </article>
+
+        <article class="p-7 sm:p-9">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">Ofis Adresi</p>
+          <address class="mt-7 font-display text-2xl leading-snug not-italic sm:text-3xl">
+            {site.address}
+          </address>
+        </article>
+      </div>
+
+      <div class="mt-12 grid gap-10 border-t border-ink/15 pt-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <p class="section-label">Bilgilendirme</p>
+        <p class="max-w-2xl text-sm leading-7 text-ink-muted">
+          İletişim kanalları üzerinden bilgi paylaşılması tek başına vekâlet ilişkisi oluşturmaz. Hukuki konular, somut olayın özelliklerine göre ayrıca değerlendirilir.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,17 @@
+{
+  "name": "Mülkiye Hukuk",
+  "short_name": "Mülkiye Hukuk",
+  "description": "Av. İlhan Culha kurumsal web sitesi",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
